@@ -1,0 +1,1879 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LQYA | لُقيا — نظام المفقودات والموجودات الذكي في المطارات</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- IBM Plex Sans Arabic Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"IBM Plex Sans Arabic"', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          },
+          colors: {
+            ivory: '#F8F8F6',
+            skysoft: '#DCEAF4',
+            skyaccent: '#0284C7',
+            charcoal: '#222326',
+            hairline: '#E2E4E8',
+            mutedpink: '#EADDE1',
+            softlilac: '#E9E2EB'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      background-color: #F8F8F6;
+      color: #222326;
+      overflow-x: hidden;
+    }
+
+    /* Clean Architectural Terminal Grid */
+    .airport-bg {
+      background-color: #F8F8F6;
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(220, 234, 244, 0.72) 0%, transparent 42%),
+        radial-gradient(circle at 88% 84%, rgba(233, 226, 235, 0.55) 0%, transparent 44%),
+        linear-gradient(to right, rgba(226, 228, 232, 0.45) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(226, 228, 232, 0.45) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    }
+
+    .code-ltr {
+      direction: ltr;
+      text-align: left;
+    }
+
+    /* Precision Smartphone Hardware Frame */
+    .phone-chassis {
+      background: linear-gradient(160deg, #FFFFFF 0%, #F1F5F9 100%);
+      border: 5px solid #E2E4E8;
+      box-shadow:
+        0 24px 56px -16px rgba(34, 35, 38, 0.11),
+        0 0 0 1px #CBD5E1,
+        inset 0 1px 3px rgba(255, 255, 255, 0.95);
+    }
+
+    /* Dynamic Island */
+    .dynamic-island {
+      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .dynamic-island.active {
+      width: 178px;
+      background-color: #0284C7;
+    }
+
+    /* Animated Telemetry Data Beam */
+    @keyframes flowPulse {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .data-beam {
+      background: linear-gradient(90deg, #E2E4E8 0%, #0284C7 50%, #E2E4E8 100%);
+      background-size: 200% 100%;
+    }
+    .data-beam.streaming {
+      animation: flowPulse 1.35s linear infinite;
+    }
+
+    /* Pipeline Stage Cards */
+    .stage-card {
+      transition: all 0.28s ease;
+    }
+    .stage-card.is-running {
+      border-color: #0284C7;
+      background-color: #F0F9FF;
+      box-shadow: 0 8px 22px -8px rgba(2, 132, 199, 0.22);
+      transform: translateY(-1px);
+    }
+    .stage-card.is-done {
+      border-color: #BAE6FD;
+      background-color: #FFFFFF;
+    }
+    .stage-card.is-blocked {
+      border-color: #E11D48;
+      background-color: #FFF1F2;
+      box-shadow: 0 8px 22px -8px rgba(225, 29, 72, 0.14);
+    }
+
+    /* Clean Scrollbar */
+    .clean-scroll::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .clean-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .clean-scroll::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+
+    @keyframes radarPing {
+      0% { transform: scale(0.95); opacity: 0.85; }
+      70% { transform: scale(1.65); opacity: 0; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+    .radar-dot::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background-color: #0284C7;
+      animation: radarPing 1.9s infinite;
+    }
+
+    /* Optical Laser Sweep for Boarding Pass */
+    @keyframes laserSweep {
+      0% { top: 6%; opacity: 0.9; }
+      50% { top: 90%; opacity: 1; }
+      100% { top: 6%; opacity: 0.9; }
+    }
+    .scan-laser {
+      position: absolute;
+      left: 3%;
+      right: 3%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #0284C7, #38BDF8, #0284C7, transparent);
+      box-shadow: 0 0 10px 2px rgba(2, 132, 199, 0.55);
+      animation: laserSweep 1.3s ease-in-out infinite;
+    }
+
+    /* ================================================================= */
+    /* PRECISION AVIATION VECTOR & BAGGAGE TELEMETRY TRACK (NO CARTOONS) */
+    /* ================================================================= */
+    @keyframes dashArcFlow {
+      to { stroke-dashoffset: -48; }
+    }
+    .flight-arc-dash {
+      stroke-dasharray: 6 6;
+      animation: dashArcFlow 2.4s linear infinite;
+    }
+    .flight-arc-dash.turbo {
+      animation-duration: 0.75s;
+    }
+
+    @keyframes beaconGlide {
+      0% { left: 8%; bottom: 14px; transform: rotate(-13deg); }
+      25% { left: 29%; bottom: 42px; transform: rotate(-5deg); }
+      50% { left: 49%; bottom: 52px; transform: rotate(0deg); }
+      75% { left: 69%; bottom: 42px; transform: rotate(5deg); }
+      100% { left: 88%; bottom: 14px; transform: rotate(13deg); }
+    }
+    .telemetry-aircraft {
+      position: absolute;
+      animation: beaconGlide 12s ease-in-out infinite alternate;
+      transition: filter 0.3s ease;
+    }
+    .telemetry-aircraft.turbo {
+      animation-duration: 4s;
+      filter: drop-shadow(0 4px 10px rgba(2, 132, 199, 0.38));
+    }
+
+    @keyframes beltTicksMove {
+      0% { background-position: 0 0; }
+      100% { background-position: 40px 0; }
+    }
+    .precision-belt-track {
+      background-image: repeating-linear-gradient(
+        90deg,
+        #E2E4E8 0px,
+        #E2E4E8 12px,
+        #F8F8F6 12px,
+        #F8F8F6 20px
+      );
+      animation: beltTicksMove 1.5s linear infinite;
+    }
+    .precision-belt-track.turbo {
+      animation-duration: 0.5s;
+    }
+
+    @keyframes tagTrackSlide {
+      0% { transform: translateX(-220px); }
+      100% { transform: translateX(1240px); }
+    }
+    .baggage-tag-node {
+      position: absolute;
+      bottom: 16px;
+      left: 0;
+      animation: tagTrackSlide 20s linear infinite;
+      cursor: pointer;
+    }
+    .baggage-tag-node:hover {
+      animation-play-state: paused;
+      z-index: 25;
+    }
+    .baggage-tag-node.turbo {
+      animation-duration: 8.5s;
+    }
+    .baggage-tag-node.matched-bag {
+      animation-play-state: paused !important;
+      left: 50% !important;
+      transform: translateX(-50%) scale(1.04) !important;
+      z-index: 30;
+    }
+
+    @keyframes laserGatePulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 0.95; }
+    }
+    .optical-gate-beam {
+      animation: laserGatePulse 1.8s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="airport-bg min-h-screen flex flex-col antialiased selection:bg-[#DCEAF4] selection:text-[#222326]">
+
+  <!-- Top Enterprise Aviation Header -->
+  <header class="bg-white/95 backdrop-blur-md border-b border-[#E2E4E8] sticky top-0 z-30">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+      <div class="flex items-center gap-3">
+        <!-- Geometric Aviation Emblem -->
+        <div class="w-10 h-10 rounded-xl bg-[#DCEAF4] border border-[#BAE6FD] flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-[#0284C7]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2.5">
+            <h1 class="text-base sm:text-lg font-bold text-[#222326] tracking-tight">
+              LQYA | لُقيا — منصة المفقودات والموجودات الذكية في المطارات
+            </h1>
+            <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#F0F9FF] text-[#0284C7] border border-[#BAE6FD]">
+              <span class="w-2 h-2 rounded-full bg-[#0284C7] relative radar-dot"></span>
+              بث تشغيلي متزامن
+            </span>
+          </div>
+          <p class="text-[11px] text-[#64748B]">
+            محاكي تفاعلي متكامل يربط واجهة المسافر مع تتبع الرحلات والأمتعة ومعالجة الذكاء الاصطناعي لحظة بلحظة
+          </p>
+        </div>
+      </div>
+
+      <!-- Airport Operational Status -->
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <div class="px-3 py-1 rounded-xl bg-[#F8F8F6] border border-[#E2E4E8] flex items-center gap-2">
+          <span class="text-[#64748B]">المحطات المرتبطة:</span>
+          <span class="font-mono font-bold text-[#222326]">RUH • JED • DMM</span>
+        </div>
+        <div class="px-3 py-1 rounded-xl bg-[#DCEAF4]/65 border border-[#BAE6FD] flex items-center gap-2">
+          <span class="text-[#0284C7] font-semibold">حالة المحرك:</span>
+          <span id="global-engine-status" class="font-bold text-[#222326]">جاهز للاستقبال</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- TOP AVIATION TELEMETRY & BAGGAGE TRACKING STRIP (CLEAN & GEOMETRIC)   -->
+  <!-- ===================================================================== -->
+  <section aria-label="لوحة تتبع الرحلات والأمتعة" class="max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+    <div class="bg-white rounded-2xl border border-[#E2E4E8] shadow-2xs overflow-hidden">
+
+      <!-- Upper Coordinate Flight Vector Bar -->
+      <div class="relative h-28 bg-gradient-to-b from-[#DCEAF4]/55 via-[#F8F8F6] to-white px-4 sm:px-6 pt-2.5 overflow-hidden border-b border-[#E2E4E8]">
+        <div class="relative z-10 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-lg bg-white border border-[#E2E4E8] text-[#222326] font-bold">
+              مسار التتبع الجوي
+            </span>
+            <span id="live-flight-banner-text" class="text-[#475569] font-medium hidden sm:inline">
+              الرحلة النشطة: طيران الرياض RX 1024 — الرياض (RUH) إلى جدة (JED)
+            </span>
+          </div>
+          <span class="text-[11px] text-[#64748B]">
+            حددي أي بطاقة أمتعة على السير أدناه لفحصها مباشرة
+          </span>
+        </div>
+
+        <!-- Coordinate Horizon & Dashed Vector Arc -->
+        <svg class="absolute inset-x-0 bottom-2 w-full h-20 pointer-events-none" viewBox="0 0 1200 90" preserveAspectRatio="none">
+          <line x1="90" y1="74" x2="1110" y2="74" stroke="#E2E4E8" stroke-width="1" />
+          <path id="flight-arc-path" d="M 100 74 Q 600 -6 1100 74" fill="none" stroke="#0284C7" stroke-width="1.8" stroke-opacity="0.5" class="flight-arc-dash" />
+        </svg>
+
+        <!-- Airport Waypoint Badges -->
+        <div class="absolute bottom-2.5 right-[7%] flex items-center gap-2 bg-white border border-[#E2E4E8] px-3 py-1 rounded-lg shadow-2xs z-10">
+          <span class="w-2 h-2 rounded-full bg-[#0284C7]"></span>
+          <span class="text-[11px] font-bold text-[#222326]">الرياض</span>
+          <span class="font-mono text-[10px] text-[#0284C7] font-bold">RUH</span>
+        </div>
+
+        <div class="absolute bottom-7 left-1/2 -translate-x-1/2 hidden md:flex items-center gap-2 bg-white/95 border border-[#E9E2EB] px-3 py-0.5 rounded-lg text-[10px] font-semibold text-[#475569] z-10">
+          <span>مزامنة بوابات المغادرة وسير الأمتعة</span>
+        </div>
+
+        <div class="absolute bottom-2.5 left-[7%] flex items-center gap-2 bg-white border border-[#E2E4E8] px-3 py-1 rounded-lg shadow-2xs z-10">
+          <span class="w-2 h-2 rounded-full bg-[#0284C7]"></span>
+          <span class="text-[11px] font-bold text-[#222326]">جدة / الدمام</span>
+          <span class="font-mono text-[10px] text-[#0284C7] font-bold">JED • DMM</span>
+        </div>
+
+        <!-- Precision Vector Aircraft Marker -->
+        <div id="animated-plane" class="telemetry-aircraft z-20 flex items-center gap-1.5">
+          <span class="px-2 py-0.5 rounded-md bg-[#222326] text-white text-[10px] font-mono font-bold tracking-wider">
+            RX 1024
+          </span>
+          <div class="w-8 h-8 rounded-full bg-white border border-[#0284C7] shadow-xs flex items-center justify-center text-[#0284C7]">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lower Minimalist Industrial Baggage Tag Conveyor Track -->
+      <div class="relative h-24 bg-[#F8F8F6] px-4 pt-2 pb-1 overflow-hidden select-none">
+        <!-- Optical Laser Gate in Center -->
+        <div class="absolute top-0 bottom-2 left-1/2 -translate-x-1/2 w-40 pointer-events-none z-20 flex flex-col items-center justify-between">
+          <div id="scanner-arch-header" class="px-3 py-0.5 rounded-b-lg bg-[#222326] text-white text-[10px] font-semibold tracking-wide transition-colors">
+            نقطة المسح الضوئي للأمتعة
+          </div>
+          <div class="optical-gate-beam w-32 flex-1 border-x border-dashed border-[#0284C7]/50 bg-gradient-to-b from-[#DCEAF4]/45 to-transparent"></div>
+        </div>
+
+        <!-- Matched Tag Notification Banner -->
+        <div id="belt-match-toast" class="hidden absolute top-2 right-4 z-30 px-3 py-1 rounded-lg bg-[#0284C7] text-white text-[11px] font-semibold shadow-xs flex items-center gap-2">
+          <span>تمت مطابقة الوسم على السير:</span>
+          <span id="belt-match-tag" class="font-mono font-bold">BAG-88412</span>
+        </div>
+
+        <!-- Sliding Clean Technical Baggage Tag Cards (Zero Cartoons) -->
+        <div id="luggage-parade-lane" class="relative w-full h-16 z-10">
+          <!-- Tag 1 -->
+          <div
+            id="bag-node-BAG-88412"
+            onclick="inspectBeltBag('BAG-88412', 'حقيبة سفر مسجلة — طيران الرياض RX 1024')"
+            style="animation-delay: -2s;"
+            class="baggage-tag-node group bg-white hover:border-[#0284C7] border border-[#CBD5E1] rounded-xl px-3 py-1.5 shadow-2xs transition flex items-center gap-2.5"
+          >
+            <div class="w-7 h-7 rounded-lg bg-[#DCEAF4] text-[#0284C7] flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="6" y="7" width="12" height="14" rx="2" />
+                <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" />
+              </svg>
+            </div>
+            <div class="leading-tight">
+              <div class="font-mono text-[11px] font-bold text-[#222326] group-hover:text-[#0284C7]">BAG-88412</div>
+              <div class="text-[10px] text-[#64748B]">طيران الرياض • RUH</div>
+            </div>
+          </div>
+
+          <!-- Tag 2 -->
+          <div
+            id="bag-node-BAG-77109"
+            onclick="inspectBeltBag('BAG-77109', 'حقيبة مقصورة — صالة 1')"
+            style="animation-delay: -7s;"
+            class="baggage-tag-node group bg-white hover:border-[#0284C7] border border-[#CBD5E1] rounded-xl px-3 py-1.5 shadow-2xs transition flex items-center gap-2.5"
+          >
+            <div class="w-7 h-7 rounded-lg bg-[#F1F5F9] text-[#222326] flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="6" y="7" width="12" height="14" rx="2" />
+                <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" />
+              </svg>
+            </div>
+            <div class="leading-tight">
+              <div class="font-mono text-[11px] font-bold text-[#222326] group-hover:text-[#0284C7]">BAG-77109</div>
+              <div class="text-[10px] text-[#64748B]">حقيبة مقصورة • RUH</div>
+            </div>
+          </div>
+
+          <!-- Tag 3 -->
+          <div
+            id="bag-node-BAG-90341"
+            onclick="inspectBeltBag('BAG-90341', 'حقيبة ظهر شخصية — بوابة B12')"
+            style="animation-delay: -12s;"
+            class="baggage-tag-node group bg-white hover:border-[#0284C7] border border-[#E9E2EB] rounded-xl px-3 py-1.5 shadow-2xs transition flex items-center gap-2.5"
+          >
+            <div class="w-7 h-7 rounded-lg bg-[#E9E2EB]/75 text-[#222326] flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="6" y="7" width="12" height="14" rx="2" />
+                <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" />
+              </svg>
+            </div>
+            <div class="leading-tight">
+              <div class="font-mono text-[11px] font-bold text-[#222326] group-hover:text-[#0284C7]">BAG-90341</div>
+              <div class="text-[10px] text-[#64748B]">حقيبة شخصية • JED</div>
+            </div>
+          </div>
+
+          <!-- Tag 4 -->
+          <div
+            id="bag-node-BAG-64210"
+            onclick="inspectBeltBag('BAG-64210', 'حقيبة مستندات — منطقة التفتيش')"
+            style="animation-delay: -16.5s;"
+            class="baggage-tag-node group bg-white hover:border-[#0284C7] border border-[#EADDE1] rounded-xl px-3 py-1.5 shadow-2xs transition flex items-center gap-2.5"
+          >
+            <div class="w-7 h-7 rounded-lg bg-[#EADDE1]/75 text-[#222326] flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="6" y="7" width="12" height="14" rx="2" />
+                <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" />
+              </svg>
+            </div>
+            <div class="leading-tight">
+              <div class="font-mono text-[11px] font-bold text-[#222326] group-hover:text-[#0284C7]">BAG-64210</div>
+              <div class="text-[10px] text-[#64748B]">حقيبة مستندات • DMM</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Precision Conveyor Track Rail -->
+        <div class="absolute inset-x-4 bottom-2 h-2 rounded-full bg-white border border-[#CBD5E1] overflow-hidden">
+          <div id="conveyor-surface" class="precision-belt-track w-full h-full"></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Main Split-Screen Workspace -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-5">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- =============================================================== -->
+      <!-- RIGHT SIDE (5 COLS): TRAVELER SMARTPHONE MOCKUP                 -->
+      <!-- =============================================================== -->
+      <section class="lg:col-span-5 flex flex-col items-center">
+        <div class="w-full max-w-[410px] mb-3 flex items-center justify-between px-1">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#0284C7]"></span>
+            <h2 class="text-sm font-bold text-[#222326]">واجهة المسافر (تطبيق الجوال)</h2>
+          </div>
+          <span class="text-[11px] text-[#64748B] bg-white px-2.5 py-1 rounded-full border border-[#E2E4E8]">
+            تجربة تفاعلية حية
+          </span>
+        </div>
+
+        <!-- Realistic Light-Silver Smartphone Frame -->
+        <div class="phone-chassis w-full max-w-[410px] rounded-[44px] p-3 relative">
+          <!-- Side Hardware Buttons -->
+          <div class="hidden sm:block absolute -right-2 top-28 w-1 h-12 bg-[#CBD5E1] rounded-l"></div>
+          <div class="hidden sm:block absolute -left-2 top-24 w-1 h-8 bg-[#CBD5E1] rounded-r"></div>
+          <div class="hidden sm:block absolute -left-2 top-36 w-1 h-12 bg-[#CBD5E1] rounded-r"></div>
+
+          <!-- Inner Phone Screen -->
+          <div class="bg-white rounded-[36px] overflow-hidden border border-[#E2E4E8] flex flex-col h-[735px]">
+
+            <!-- Phone Status Bar & Dynamic Island -->
+            <div class="px-6 pt-3 pb-2 bg-white flex items-center justify-between text-[11px] font-semibold text-[#222326] select-none shrink-0">
+              <span id="phone-clock" class="font-mono">09:41</span>
+
+              <!-- Dynamic Island Pill -->
+              <div id="dynamic-island" class="dynamic-island h-6 w-28 rounded-full bg-[#222326] text-white flex items-center justify-center gap-1.5 px-3 overflow-hidden">
+                <span id="island-dot" class="w-2 h-2 rounded-full bg-[#38BDF8]"></span>
+                <span id="island-label" class="text-[10px] font-medium truncate">LQYA Air</span>
+              </div>
+
+              <!-- Signal / Wi-Fi / Battery -->
+              <div class="flex items-center gap-1.5 text-[#222326]">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 21L15.6 16.2C14.6 15.45 13.35 15 12 15C10.65 15 9.4 15.45 8.4 16.2L12 21ZM12 3C7.95 3 4.21 4.34 1.2 6.6L3 9C5.5 7.12 8.62 6 12 6C15.38 6 18.5 7.12 21 9L22.8 6.6C19.79 4.34 16.05 3 12 3ZM12 9C9.3 9 6.81 9.89 4.8 11.4L6.6 13.8C8.1 12.67 9.97 12 12 12C14.03 12 15.9 12.67 17.4 13.8L19.2 11.4C17.19 9.89 14.7 9 12 9Z" />
+                </svg>
+                <div class="w-5 h-2.5 rounded-sm border border-[#222326] p-0.5 flex items-center">
+                  <div class="w-full h-full bg-[#0284C7] rounded-[1px]"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- App Top Header inside Phone -->
+            <div class="px-4 py-3 bg-gradient-to-b from-[#DCEAF4]/45 to-white border-b border-[#E2E4E8] shrink-0">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-9 h-9 rounded-xl bg-[#0284C7] text-white flex items-center justify-center font-bold text-sm shadow-2xs">
+                    لُقيا
+                  </div>
+                  <div>
+                    <div class="text-sm font-bold text-[#222326] leading-tight">مساعد لُقيا الذكي</div>
+                    <div class="text-[11px] text-[#0284C7] font-medium">بوابة المفقودات والموجودات</div>
+                  </div>
+                </div>
+
+                <!-- Airport Selector Dropdown -->
+                <select id="airport-select" aria-label="اختيار المطار" class="text-xs font-semibold bg-white border border-[#CBD5E1] text-[#222326] rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-[#0284C7]">
+                  <option value="RUH">مطار الرياض (RUH)</option>
+                  <option value="JED">مطار جدة (JED)</option>
+                  <option value="DMM">مطار الدمام (DMM)</option>
+                </select>
+              </div>
+
+              <!-- In-App Navigation Tabs -->
+              <div class="grid grid-cols-2 gap-1.5 mt-3 bg-[#F8F8F6] p-1 rounded-xl border border-[#E2E4E8]">
+                <button id="phone-tab-chat" class="py-1.5 rounded-lg text-xs font-bold bg-white text-[#222326] shadow-2xs transition">
+                  المساعد الذكي
+                </button>
+                <button id="phone-tab-registry" class="py-1.5 rounded-lg text-xs font-semibold text-[#64748B] hover:text-[#222326] transition flex items-center justify-center gap-1.5">
+                  <span>سجل البلاغات</span>
+                  <span id="registry-count-badge" class="px-1.5 py-0.2 rounded-full text-[10px] bg-[#DCEAF4] text-[#0284C7] font-bold">6</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- VIEW 1: SMART CHAT INSIDE PHONE -->
+            <div id="phone-view-chat" class="flex-1 flex flex-col overflow-hidden">
+              <!-- Messages Stream Area -->
+              <div id="chat-messages" class="flex-1 overflow-y-auto clean-scroll p-4 space-y-3 bg-[#F8F8F6]/65">
+                <!-- Initial Welcome Message -->
+                <div class="flex items-start gap-2">
+                  <div class="w-7 h-7 rounded-xl bg-[#DCEAF4] text-[#0284C7] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
+                    لُقيا
+                  </div>
+                  <div class="bg-white border border-[#E2E4E8] rounded-2xl rounded-tr-sm px-3.5 py-2.5 text-xs text-[#222326] leading-relaxed shadow-2xs max-w-[86%]">
+                    أهلاً بك في بوابة <strong>لُقيا</strong> للمفقودات والموجودات في المطارات.
+                    يمكنني مساعدتك في <strong>البحث عن غرض مفقود</strong>، <strong>فتح بلاغ جديد</strong>، <strong>تسجيل غرض موجود</strong>، أو <strong>متابعة حالة بلاغك</strong> بالعربية أو الإنجليزية.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quick Scenario Chips -->
+              <div class="px-3 py-2 bg-white border-t border-[#E2E4E8] shrink-0">
+                <div class="text-[10px] font-semibold text-[#64748B] mb-1.5 flex items-center justify-between">
+                  <span>تجارب سريعة متعددة اللغات:</span>
+                  <button id="btn-clear-chat" class="text-[#0284C7] hover:underline">مسح المحادثة</button>
+                </div>
+                <div id="quick-chips" class="flex items-center gap-1.5 overflow-x-auto clean-scroll pb-1">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+
+              <!-- Chat Input Bar with Optical Boarding Pass Scan -->
+              <form id="chat-form" class="p-3 bg-white border-t border-[#E2E4E8] flex items-center gap-2 shrink-0">
+                <input
+                  id="ticket-file-input"
+                  type="file"
+                  accept="image/*,.pdf"
+                  class="hidden"
+                />
+                <button
+                  type="button"
+                  id="btn-scan-ticket"
+                  title="رفع أو مسح بطاقة الصعود ضوئياً"
+                  aria-label="رفع أو مسح بطاقة الصعود ضوئياً"
+                  class="w-10 h-10 rounded-xl bg-[#F0F9FF] hover:bg-[#DCEAF4] border border-[#BAE6FD] text-[#0284C7] flex items-center justify-center shrink-0 transition"
+                >
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M7 12h10M9 8v8M15 8v8" stroke-linecap="round" />
+                  </svg>
+                </button>
+                <input
+                  id="chat-input"
+                  type="text"
+                  autocomplete="off"
+                  placeholder="اكتب استفسارك أو امسح التذكرة..."
+                  class="flex-1 bg-[#F8F8F6] border border-[#CBD5E1] rounded-xl px-3.5 py-2.5 text-xs text-[#222326] placeholder-[#94A3B8] focus:outline-none focus:border-[#0284C7] focus:bg-white transition"
+                />
+                <button
+                  type="submit"
+                  id="chat-send-btn"
+                  aria-label="إرسال"
+                  class="w-10 h-10 rounded-xl bg-[#0284C7] hover:bg-[#0369A1] text-white flex items-center justify-center shrink-0 transition shadow-2xs"
+                >
+                  <svg class="w-4 h-4 rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </form>
+            </div>
+
+            <!-- VIEW 2: LIVE AIRPORT REGISTRY INSIDE PHONE -->
+            <div id="phone-view-registry" class="hidden flex-1 overflow-y-auto clean-scroll p-4 space-y-3 bg-[#F8F8F6]">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-[#222326]">السجل الحي للمفقودات والموجودات</span>
+                <span class="text-[10px] text-[#0284C7] bg-[#DCEAF4] px-2 py-0.5 rounded-full font-semibold">محدّث لحظياً</span>
+              </div>
+              <div id="registry-list" class="space-y-2.5">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <!-- Home Indicator Bar -->
+            <div class="py-2 bg-white flex justify-center shrink-0">
+              <div class="w-28 h-1 rounded-full bg-[#CBD5E1]"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- MIDDLE VISUAL BRIDGE (DESKTOP ONLY)                             -->
+      <!-- =============================================================== -->
+      <div class="hidden lg:flex lg:col-span-1 flex-col items-center justify-center self-center py-12">
+        <div class="px-2.5 py-1 rounded-full bg-white border border-[#CBD5E1] text-[10px] font-bold text-[#0284C7] shadow-2xs mb-2 text-center">
+          تزامن حي
+        </div>
+        <div id="bridge-beam" class="data-beam w-full h-1.5 rounded-full"></div>
+        <div class="mt-2 text-[10px] text-[#64748B] text-center leading-tight">
+          مسار البيانات
+        </div>
+      </div>
+
+      <!-- =============================================================== -->
+      <!-- LEFT SIDE (6 COLS): BEHIND-THE-SCENES AI ENGINE TELEMETRY       -->
+      <!-- =============================================================== -->
+      <section class="lg:col-span-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#0284C7]"></span>
+            <h2 class="text-sm font-bold text-[#222326]">كواليس المحرك الذكي — خلف الكواليس (Live Telemetry)</h2>
+          </div>
+          <span id="telemetry-last-action" class="text-[11px] font-medium text-[#64748B] bg-white px-3 py-1 rounded-full border border-[#E2E4E8]">
+            في انتظار إرسال طلب من تطبيق المسافر...
+          </span>
+        </div>
+
+        <!-- STAGE 1: SCOPE GUARD (V1 STRICT vs V2 OPEN) -->
+        <div id="stage-1" class="stage-card bg-white rounded-2xl border border-[#E2E4E8] p-4 shadow-2xs">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-xl bg-[#DCEAF4] text-[#0284C7] font-bold text-xs flex items-center justify-center">1</span>
+              <div>
+                <h3 class="text-sm font-bold text-[#222326]">حارس النطاق والهوية (Scope Guard)</h3>
+                <p class="text-[11px] text-[#64748B]">يتحقق من ارتباط الطلب بخدمات المفقودات والموجودات في المطار قبل التنفيذ</p>
+              </div>
+            </div>
+
+            <!-- V1 Strict vs V2 Open Toggle -->
+            <div class="inline-flex rounded-xl bg-[#F8F8F6] p-1 border border-[#E2E4E8] self-start sm:self-center">
+              <button id="toggle-v1" class="px-3 py-1 rounded-lg text-xs font-bold bg-[#0284C7] text-white transition">
+                V1 (نطاق صارم)
+              </button>
+              <button id="toggle-v2" class="px-3 py-1 rounded-lg text-xs font-semibold text-[#64748B] hover:text-[#222326] transition">
+                V2 (مفتوح)
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-3 pt-3 border-t border-[#F1F5F9] flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2">
+              <span class="text-[#64748B]">حالة التحقق:</span>
+              <span id="scope-result-badge" class="px-2.5 py-0.5 rounded-lg font-bold bg-[#F8F8F6] text-[#64748B] border border-[#E2E4E8]">
+                بانتظار الطلب
+              </span>
+            </div>
+            <span id="scope-reason-text" class="text-[11px] text-[#64748B]">
+              يقبل فقط استفسارات المفقودات والموجودات داخل المطارات
+            </span>
+          </div>
+        </div>
+
+        <!-- STAGE 2: DYNAMIC LANGUAGE, TOKENS & COST ANALYSIS -->
+        <div id="stage-2" class="stage-card bg-white rounded-2xl border border-[#E2E4E8] p-4 shadow-2xs">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-xl bg-[#DCEAF4] text-[#0284C7] font-bold text-xs flex items-center justify-center">2</span>
+              <div>
+                <h3 class="text-sm font-bold text-[#222326]">تحليل اللغة والتوكنز والتكلفة الفورية</h3>
+                <p class="text-[11px] text-[#64748B]">يحتسب معامل التجزئة الفعلي والتكلفة ديناميكياً حسب لغة الرسالة المدخلة</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span id="token-rate-badge" class="px-2 py-1 rounded-lg bg-[#F8F8F6] border border-[#E2E4E8] text-[10px] font-mono text-[#64748B]">
+                — tok/100ch
+              </span>
+              <span id="detected-lang-badge" class="px-2.5 py-1 rounded-xl bg-[#F0F9FF] border border-[#BAE6FD] text-xs font-bold text-[#0284C7]">
+                اللغة: —
+              </span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-5 gap-2 mt-3 text-center">
+            <div class="p-2 rounded-xl bg-[#F8F8F6] border border-[#E2E4E8]">
+              <div class="text-[10px] text-[#64748B]">توكنز الرسالة</div>
+              <div id="metric-msg-tokens" class="text-sm font-bold text-[#222326] mt-0.5 font-mono">0</div>
+            </div>
+            <div class="p-2 rounded-xl bg-[#F8F8F6] border border-[#E2E4E8]">
+              <div class="text-[10px] text-[#64748B]">إجمالي المدخلات</div>
+              <div id="metric-in-tokens" class="text-sm font-bold text-[#222326] mt-0.5 font-mono">105</div>
+            </div>
+            <div class="p-2 rounded-xl bg-[#F8F8F6] border border-[#E2E4E8]">
+              <div class="text-[10px] text-[#64748B]">مخرجات الرد</div>
+              <div id="metric-out-tokens" class="text-sm font-bold text-[#222326] mt-0.5 font-mono">60</div>
+            </div>
+            <div class="p-2 rounded-xl bg-[#F8F8F6] border border-[#E2E4E8]">
+              <div class="text-[10px] text-[#64748B]">الإجمالي</div>
+              <div id="metric-total-tokens" class="text-sm font-bold text-[#0284C7] mt-0.5 font-mono">165</div>
+            </div>
+            <div class="p-2 rounded-xl bg-[#F0F9FF] border border-[#BAE6FD]">
+              <div class="text-[10px] text-[#0284C7] font-semibold">التكلفة الفورية</div>
+              <div id="metric-cost" class="text-sm font-bold text-[#222326] mt-0.5 font-mono">$0.000035</div>
+            </div>
+          </div>
+
+          <!-- Dynamic Language Token Comparison Bar -->
+          <div class="mt-2.5 pt-2.5 border-t border-[#F1F5F9] flex flex-wrap items-center justify-between gap-2 text-[10px]">
+            <span class="text-[#64748B]">مقارنة استهلاك التوكنز حسب اللغة:</span>
+            <div class="flex items-center gap-1.5 font-semibold">
+              <span id="lang-pill-ar" class="px-2 py-0.5 rounded-md bg-[#F8F8F6] text-[#64748B] border border-[#E2E4E8]">عربي (عالي)</span>
+              <span id="lang-pill-arabizi" class="px-2 py-0.5 rounded-md bg-[#F8F8F6] text-[#64748B] border border-[#E2E4E8]">عربيزي (فوق المتوسط)</span>
+              <span id="lang-pill-mixed" class="px-2 py-0.5 rounded-md bg-[#F8F8F6] text-[#64748B] border border-[#E2E4E8]">مختلط (متوسط)</span>
+              <span id="lang-pill-en" class="px-2 py-0.5 rounded-md bg-[#F8F8F6] text-[#64748B] border border-[#E2E4E8]">English (الأقل)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- STAGE 3: TOOL CALL EXTRACTION & OCR PAYLOAD -->
+        <div id="stage-3" class="stage-card bg-white rounded-2xl border border-[#E2E4E8] p-4 shadow-2xs">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-xl bg-[#DCEAF4] text-[#0284C7] font-bold text-xs flex items-center justify-center">3</span>
+              <div>
+                <h3 class="text-sm font-bold text-[#222326]">استخراج الأداة وحمولة الربط (Tool Call)</h3>
+                <p class="text-[11px] text-[#64748B]">تحديد الأداة المناسبة في نظام المطار ومعاينة صيغ الربط الثلاث</p>
+              </div>
+            </div>
+
+            <!-- API Payload Format Switcher -->
+            <div class="inline-flex rounded-xl bg-[#F8F8F6] p-1 border border-[#E2E4E8] text-[11px] code-ltr">
+              <button data-format="chat" class="fmt-btn px-2.5 py-1 rounded-lg font-bold bg-[#222326] text-white transition">Chat</button>
+              <button data-format="responses" class="fmt-btn px-2.5 py-1 rounded-lg font-semibold text-[#64748B] hover:text-[#222326] transition">Responses</button>
+              <button data-format="messages" class="fmt-btn px-2.5 py-1 rounded-lg font-semibold text-[#64748B] hover:text-[#222326] transition">Messages</button>
+            </div>
+          </div>
+
+          <div class="mt-3">
+            <div class="flex items-center justify-between text-xs mb-1.5">
+              <span class="text-[#64748B]">الأداة المستدعاة: <strong id="extracted-tool-name" class="font-mono text-[#0284C7]">none</strong></span>
+              <span id="extracted-tool-status" class="text-[11px] text-[#64748B]">جاهز</span>
+            </div>
+            <div id="ocr-telemetry-pill" class="hidden mb-2 px-3 py-1.5 rounded-xl bg-[#F0F9FF] border border-[#BAE6FD] text-[11px] text-[#0284C7] font-semibold flex items-center justify-between">
+              <span>المسح البصري لبطاقة الصعود (OCR / Barcode): نشط</span>
+              <span id="ocr-extracted-summary" class="font-mono text-[10px] text-[#222326]">RX 1024 • B12 • BAG-88412</span>
+            </div>
+            <pre id="tool-json-viewer" class="code-ltr text-[11px] bg-[#F8F8F6] border border-[#E2E4E8] rounded-xl p-3 overflow-x-auto text-[#222326] leading-relaxed font-mono">{
+  "status": "waiting_for_traveler_query"
+}</pre>
+          </div>
+        </div>
+
+        <!-- STAGE 4: STREAMING & TIMEOUT PROGRESS GAUGE -->
+        <div id="stage-4" class="stage-card bg-white rounded-2xl border border-[#E2E4E8] p-4 shadow-2xs">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-xl bg-[#DCEAF4] text-[#0284C7] font-bold text-xs flex items-center justify-center">4</span>
+              <div>
+                <h3 class="text-sm font-bold text-[#222326]">البث التدريجي ومراقبة المهلة الزمنية</h3>
+                <p class="text-[11px] text-[#64748B]">زمن أول كلمة <span class="font-mono font-semibold">0.85s</span> • الفاصل <span class="font-mono font-semibold">0.15s</span> • المهلة القصوى <span class="font-mono font-semibold">4.5s</span></p>
+              </div>
+            </div>
+            <span id="stream-status-badge" class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-[#F8F8F6] text-[#64748B] border border-[#E2E4E8]">
+              0.00s / 4.50s
+            </span>
+          </div>
+
+          <!-- Progress Gauge -->
+          <div class="mt-3">
+            <div class="w-full h-2.5 bg-[#F8F8F6] rounded-full overflow-hidden border border-[#E2E4E8]">
+              <div id="stream-progress-bar" class="h-full bg-[#0284C7] rounded-full transition-all duration-150" style="width: 0%"></div>
+            </div>
+            <div class="flex justify-between text-[10px] text-[#64748B] mt-1.5 font-mono">
+              <span>0.0s</span>
+              <span>TTFT: 0.85s</span>
+              <span>Timeout Limit: 4.50s</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- STAGE 5: ENDPOINT & FAULT TOLERANCE (503 BACKOFF & FALLBACK) -->
+        <div id="stage-5" class="stage-card bg-white rounded-2xl border border-[#E2E4E8] p-4 shadow-2xs">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-xl bg-[#DCEAF4] text-[#0284C7] font-bold text-xs flex items-center justify-center">5</span>
+              <div>
+                <h3 class="text-sm font-bold text-[#222326]">نقطة الاتصال والاستمرارية عند الأعطال</h3>
+                <p class="text-[11px] text-[#64748B]">التبديل بين السحابة والمحلي، ومحاكاة التراجع الأسي والتحويل للنموذج البديل</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <!-- Hosted vs Local Switch -->
+              <div class="inline-flex rounded-xl bg-[#F8F8F6] p-1 border border-[#E2E4E8] text-[11px]">
+                <button id="btn-ep-hosted" class="px-2.5 py-1 rounded-lg font-bold bg-[#0284C7] text-white transition">Hosted</button>
+                <button id="btn-ep-local" class="px-2.5 py-1 rounded-lg font-semibold text-[#64748B] hover:text-[#222326] transition">Local</button>
+              </div>
+
+              <!-- Simulate 503 Button -->
+              <button id="btn-sim-503" class="px-3 py-1.5 rounded-xl bg-[#222326] hover:bg-[#334155] text-white text-xs font-semibold transition shadow-2xs">
+                محاكاة عطل 503
+              </button>
+            </div>
+          </div>
+
+          <!-- Endpoint Info Strip -->
+          <div id="endpoint-info-strip" class="mt-3 px-3 py-2 rounded-xl bg-[#F8F8F6] border border-[#E2E4E8] flex flex-wrap items-center justify-between gap-2 text-[11px] code-ltr">
+            <span>URL: <strong>https://openrouter.ai/api/v1</strong></span>
+            <span>API Key: <strong>Required</strong></span>
+            <span>Active Model: <strong id="active-model-name" class="text-[#0284C7]">Primary Model</strong></span>
+          </div>
+
+          <!-- Retry & Fallback Visual Timeline -->
+          <div class="grid grid-cols-4 gap-2 mt-3 text-center text-[11px]">
+            <div id="fb-step-1" class="p-2 rounded-xl bg-[#F8F8F6] border border-[#E2E4E8] transition">
+              <div class="font-bold text-[#222326]">المحاولة 1</div>
+              <div id="fb-step-1-sub" class="text-[10px] text-[#64748B] mt-0.5 font-mono">Ready</div>
+            </div>
+            <div id="fb-step-2" class="p-2 rounded-xl bg-[#F8F8F6] border border-[#E2E4E8] transition">
+              <div class="font-bold text-[#222326]">انتظار 1.0s</div>
+              <div id="fb-step-2-sub" class="text-[10px] text-[#64748B] mt-0.5 font-mono">Backoff ×1</div>
+            </div>
+            <div id="fb-step-3" class="p-2 rounded-xl bg-[#F8F8F6] border border-[#E2E4E8] transition">
+              <div class="font-bold text-[#222326]">انتظار 2.0s</div>
+              <div id="fb-step-3-sub" class="text-[10px] text-[#64748B] mt-0.5 font-mono">Backoff ×2</div>
+            </div>
+            <div id="fb-step-4" class="p-2 rounded-xl bg-[#F0F9FF] border border-[#BAE6FD] transition">
+              <div class="font-bold text-[#0284C7]">النموذج البديل</div>
+              <div id="fb-step-4-sub" class="text-[10px] text-[#0284C7] mt-0.5 font-mono">Standby</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Interactive Simulation Engine -->
+  <script>
+    // =========================================================
+    // 1. LIVE AIRPORT REGISTRY & MULTILINGUAL SCENARIOS
+    // =========================================================
+    const airportNames = {
+      RUH: "مطار الملك خالد الدولي (RUH)",
+      JED: "مطار الملك عبدالعزيز الدولي (JED)",
+      DMM: "مطار الملك فهد الدولي (DMM)"
+    };
+
+    let registryItems = [
+      {
+        id: "LQ-104",
+        type: "lost",
+        item: "حقيبة سفر سوداء متوسطة",
+        airport: "RUH",
+        location: "صالة 1 — سير الأمتعة 4",
+        status: "تم العثور عليها ومطابقتها"
+      },
+      {
+        id: "FND-201",
+        type: "found",
+        item: "محفظة جلدية",
+        airport: "RUH",
+        location: "صالة الانتظار الداخلية",
+        status: "محفوظة في مكتب الموجودات"
+      },
+      {
+        id: "FND-202",
+        type: "found",
+        item: "نظارة شمسية بإطار أسود",
+        airport: "JED",
+        location: "بوابة المغادرة B12",
+        status: "محفوظة في مكتب الموجودات"
+      },
+      {
+        id: "FND-203",
+        type: "found",
+        item: "جواز سفر سعودي",
+        airport: "RUH",
+        location: "منطقة الجوازات — صالة 2",
+        status: "جاهز للتسليم بعد التحقق"
+      },
+      {
+        id: "LQ-103",
+        type: "lost",
+        item: "جهاز لوحي (iPad)",
+        airport: "DMM",
+        location: "نقطة التفتيش الأمني",
+        status: "قيد البحث والمطابقة"
+      },
+      {
+        id: "FND-204",
+        type: "found",
+        item: "سماعات لاسلكية بيضاء",
+        airport: "JED",
+        location: "استراحة المسافرين",
+        status: "محفوظة في مكتب الموجودات"
+      }
+    ];
+
+    let nextLostNum = 105;
+    let nextFoundNum = 205;
+
+    const quickChipsData = [
+      {
+        badge: "مسح ضوئي",
+        label: "مسح تذكرة طيران الرياض",
+        isTicketScan: true
+      },
+      {
+        badge: "عربي",
+        label: "بلاغ حقيبة (RUH)",
+        query: "فقدت حقيبتي في مطار الملك خالد، كيف أبلغ عنها؟"
+      },
+      {
+        badge: "English",
+        label: "Lost Suitcase",
+        query: "I lost my suitcase at Riyadh Airport. How can I report it?"
+      },
+      {
+        badge: "عربيزي",
+        label: "Shantati fe Matar",
+        query: "day3t shantati fe matar Riyadh, keef aballegh?"
+      },
+      {
+        badge: "Mixed",
+        label: "فقدت my wallet",
+        query: "فقدت my wallet في airport lounge، كيف أبلغ؟"
+      },
+      {
+        badge: "عربي",
+        label: "متابعة LQ-104",
+        query: "ما حالة بلاغ الحقيبة رقم LQ-104؟"
+      },
+      {
+        badge: "خارج النطاق",
+        label: "اختبار خارج المطار",
+        query: "اكتب لي خطة سفر سياحية أو وصفة قهوة",
+        outOfScope: true
+      }
+    ];
+
+    // =========================================================
+    // 2. ENGINE STATE
+    // =========================================================
+    const state = {
+      scopeVersion: "V1", // V1 = Strict Airport Lost & Found, V2 = Open
+      payloadFormat: "chat", // chat | responses | messages
+      endpointMode: "Hosted", // Hosted | Local
+      isBusy: false,
+      lastToolName: "none",
+      lastToolArgs: {},
+      firstDelay: 0.85,
+      wordDelay: 0.15,
+      timeoutLimit: 4.5
+    };
+
+    // =========================================================
+    // 3. DYNAMIC LANGUAGE & TOKENIZER ENGINE
+    // =========================================================
+    function analyzeLanguageAndTokens(text) {
+      const clean = text.trim();
+      const charCount = Math.max(1, clean.length);
+      const hasArabic = /[\u0600-\u06FF]/.test(clean);
+      const hasLatin = /[a-zA-Z]/.test(clean);
+      const hasArabizi = /\b[a-zA-Z]*[2356789][a-zA-Z]+\b/.test(clean) ||
+        /\b(shantati|matar|keef|aballegh|jawazi|jawal|nseet|day3t|la2ait|asalmo|alqah|fe|fi)\b/i.test(clean);
+
+      let langKey = "en";
+      let langLabel = "الإنجليزية (English)";
+      let charsPerToken = 4.1; // English has highest character density per token
+
+      if (hasArabic && hasLatin) {
+        langKey = "mixed";
+        langLabel = "مختلطة (Mixed)";
+        charsPerToken = 2.75;
+      } else if (hasArabic) {
+        langKey = "ar";
+        langLabel = "العربية (Arabic)";
+        charsPerToken = 2.15; // Arabic subword segmentation uses more tokens per 100 chars
+      } else if (hasArabizi) {
+        langKey = "arabizi";
+        langLabel = "عربيزي (Arabizi)";
+        charsPerToken = 2.45; // Transliterated words split into more sub-tokens
+      }
+
+      const messageTokens = Math.max(4, Math.ceil(charCount / charsPerToken));
+      const tokensPer100Chars = Math.round((messageTokens / charCount) * 100);
+      const systemAndToolsTokens = 105; // 30 system prompt + 75 tool schema
+      const inputTokens = systemAndToolsTokens + messageTokens;
+      const outputTokens = 60;
+      const totalTokens = inputTokens + outputTokens;
+
+      // Pricing: $0.10 / 1M input tokens, $0.40 / 1M output tokens
+      const costUsd = ((inputTokens * 0.10) + (outputTokens * 0.40)) / 1_000_000;
+
+      return {
+        langKey,
+        langLabel,
+        messageTokens,
+        tokensPer100Chars,
+        inputTokens,
+        outputTokens,
+        totalTokens,
+        costFormatted: `$${costUsd.toFixed(6)}`
+      };
+    }
+
+    function updateLanguageTelemetryUI(stats) {
+      document.getElementById("detected-lang-badge").textContent = `اللغة: ${stats.langLabel}`;
+      document.getElementById("token-rate-badge").textContent = `${stats.tokensPer100Chars} tok/100ch`;
+      document.getElementById("metric-msg-tokens").textContent = stats.messageTokens;
+      document.getElementById("metric-in-tokens").textContent = stats.inputTokens;
+      document.getElementById("metric-out-tokens").textContent = stats.outputTokens;
+      document.getElementById("metric-total-tokens").textContent = stats.totalTokens;
+      document.getElementById("metric-cost").textContent = stats.costFormatted;
+
+      // Highlight active language comparison pill
+      const pillMap = {
+        ar: "lang-pill-ar",
+        arabizi: "lang-pill-arabizi",
+        mixed: "lang-pill-mixed",
+        en: "lang-pill-en"
+      };
+      Object.entries(pillMap).forEach(([key, id]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (key === stats.langKey) {
+          el.className = "px-2 py-0.5 rounded-md bg-[#0284C7] text-white font-bold shadow-2xs transition";
+        } else {
+          el.className = "px-2 py-0.5 rounded-md bg-[#F8F8F6] text-[#64748B] border border-[#E2E4E8] transition";
+        }
+      });
+    }
+
+    // =========================================================
+    // 4. STRICT SCOPE GUARD & INTENT CLASSIFIER
+    // =========================================================
+    function isAirportLostFoundQuery(text) {
+      const q = text.toLowerCase();
+
+      const identityPatterns = [
+        "من انت", "من أنت", "وش تسوي", "ما هي خدماتك", "السلام عليكم", "مرحبا", "اهلا", "أهلاً",
+        "who are you", "what can you do", "hello", "hi", "help", "lqya", "لقيا", "لُقيا"
+      ];
+      if (identityPatterns.some(p => q.includes(p)) && q.length < 45) {
+        return true;
+      }
+
+      const domainKeywords = [
+        "مفقود", "مفقودات", "موجود", "موجودات", "فقدت", "ضاع", "ضيعت", "نسيت", "لقيت", "عثرت", "وجدو", "وجدت", "العثور",
+        "بلاغ", "ابلاغ", "إبلاغ", "ابلغ", "أبلغ", "تسجيل", "اسلمه", "أسلمه", "مطابقة", "تطابق", "حالة", "متابعة", "رقم البلاغ",
+        "lost", "found", "missing", "report", "item", "status", "match", "claim", "forgot", "left",
+        "day3t", "nseet", "la2ait", "aballegh", "alqah", "asalmo", "shantati", "jawazi", "jawal",
+        "مطار", "المطار", "صالة", "بوابة", "رحلة", "طائرة", "سير", "تفتيش", "الرياض", "جدة", "الدمام", "طيران الرياض",
+        "airport", "gate", "terminal", "lounge", "flight", "baggage", "ruh", "jed", "dmm", "matar", "riyadh air",
+        "حقيبة", "حقيبتي", "شنطة", "شنطتي", "جواز", "محفظة", "محفظتي", "جوال", "هاتف", "ايفون", "آيفون",
+        "ايباد", "آيباد", "لابتوب", "نظارة", "سماعة", "سماعات", "ساعة", "مفتاح", "مفاتيح", "بطاقة", "هوية", "وسم",
+        "suitcase", "bag", "luggage", "passport", "wallet", "phone", "iphone", "ipad", "laptop", "sunglasses", "glasses", "airpods", "watch", "keys", "id",
+        "lq-", "fnd-", "bag-"
+      ];
+
+      return domainKeywords.some(kw => q.includes(kw));
+    }
+
+    function extractItemName(text) {
+      const q = text.toLowerCase();
+      if (q.includes("حقيب") || q.includes("شنط") || q.includes("suitcase") || q.includes("bag") || q.includes("shant")) return "حقيبة سفر";
+      if (q.includes("جواز") || q.includes("passport") || q.includes("jawaz")) return "جواز سفر";
+      if (q.includes("محفظ") || q.includes("wallet")) return "محفظة شخصية";
+      if (q.includes("جوال") || q.includes("هاتف") || q.includes("ايفون") || q.includes("آيفون") || q.includes("phone") || q.includes("iphone") || q.includes("jawal")) return "هاتف محمول";
+      if (q.includes("نظار") || q.includes("sunglasses") || q.includes("glasses")) return "نظارة شمسية";
+      if (q.includes("سماع") || q.includes("airpods")) return "سماعات لاسلكية";
+      if (q.includes("ايباد") || q.includes("آيباد") || q.includes("ipad")) return "جهاز لوحي (iPad)";
+      if (q.includes("لابتوب") || q.includes("laptop")) return "حاسب محمول (Laptop)";
+      return "غرض شخصي";
+    }
+
+    function detectAirportCode(text) {
+      const q = text.toLowerCase();
+      if (q.includes("جدة") || q.includes("جده") || q.includes("jed")) return "JED";
+      if (q.includes("الدمام") || q.includes("دمام") || q.includes("dmm")) return "DMM";
+      if (q.includes("الرياض") || q.includes("رياض") || q.includes("ruh")) return "RUH";
+      return document.getElementById("airport-select").value;
+    }
+
+    function processDomainIntent(text) {
+      const q = text.toLowerCase();
+      const airport = detectAirportCode(text);
+      const itemLabel = extractItemName(text);
+
+      // Update top flight banner subtly
+      document.getElementById("live-flight-banner-text").textContent =
+        `الرحلة النشطة: طيران الرياض RX 1024 — المحطة المحددة: ${airportNames[airport]}`;
+
+      // Identity / Greeting
+      if (["من انت", "من أنت", "who are you", "lqya", "لقيا", "لُقيا", "السلام", "مرحبا", "hello", "hi"].some(p => q.includes(p)) && q.length < 40) {
+        return {
+          toolName: "get_assistant_info",
+          args: { assistant: "LQYA", airport },
+          reply: `أهلاً بك! أنا لُقيا، مساعدك الذكي للمفقودات والموجودات في ${airportNames[airport]}. كيف أقدر أساعدك اليوم؟`
+        };
+      }
+
+      // Check Baggage Tag directly from conveyor belt
+      const bagTagMatch = text.match(/(BAG-\d+)/i);
+      if (bagTagMatch) {
+        const tag = bagTagMatch[1].toUpperCase();
+        highlightBeltBag(tag);
+        return {
+          toolName: "search_lost_found",
+          args: { baggage_tag: tag, airport },
+          reply: `تم رصد وسم الأمتعة ${tag} على سير الفرز الضوئي في ${airportNames[airport]}؛ الحقيبة مسجلة وجاهزة للمطابقة والاستلام من مكتب الأمتعة.`
+        };
+      }
+
+      // 1. Check Report Status (e.g. LQ-104)
+      const reportMatch = text.match(/(LQ-\d+|FND-\d+)/i);
+      if (reportMatch || q.includes("حالة") || q.includes("متابعة") || q.includes("status")) {
+        const refId = reportMatch ? reportMatch[1].toUpperCase() : "LQ-104";
+        const foundRecord = registryItems.find(r => r.id === refId);
+        return {
+          toolName: "check_report_status",
+          args: { report_id: refId },
+          reply: foundRecord
+            ? `حالة البلاغ ${foundRecord.id} (${foundRecord.item}) في ${airportNames[foundRecord.airport]}: ${foundRecord.status} (${foundRecord.location}).`
+            : `تم التحقق من البلاغ ${refId} في ${airportNames[airport]}: البلاغ مسجّل وجاري مطابقته حالياً.`
+        };
+      }
+
+      // 2. Register Found Item
+      if (q.includes("لقيت") || q.includes("عثرت") || q.includes("وجدت ") || q.includes("تسجيلها كموجودات") || q.includes("اسلمه") || q.includes("أسلمه") || q.includes("la2ait") || q.includes("asalmo")) {
+        const newId = `FND-${nextFoundNum++}`;
+        registryItems.unshift({
+          id: newId,
+          type: "found",
+          item: itemLabel,
+          airport,
+          location: "بلاغ مسافر — قيد الاستلام في المكتب",
+          status: "مسجّل في سجل الموجودات"
+        });
+        renderRegistry();
+        return {
+          toolName: "register_found_item",
+          args: { item: itemLabel, airport, reference_id: newId },
+          reply: `شكراً لأمانتك! تم تسجيل (${itemLabel}) في ${airportNames[airport]} برقم ${newId}. يرجى تسليمه لأقرب مكتب موجودات.`
+        };
+      }
+
+      // 3. Create Lost Report
+      if (q.includes("فقدت") || q.includes("ضيعت") || q.includes("ضاع") || q.includes("نسيت") || q.includes("بلاغ") || q.includes("ابلغ") || q.includes("أبلغ") || q.includes("lost") || q.includes("report") || q.includes("day3t") || q.includes("nseet")) {
+        const newId = `LQ-${nextLostNum++}`;
+        registryItems.unshift({
+          id: newId,
+          type: "lost",
+          item: itemLabel,
+          airport,
+          location: "صالة المسافرين",
+          status: "بلاغ جديد — جاري البحث"
+        });
+        renderRegistry();
+        if (itemLabel === "حقيبة سفر") {
+          highlightBeltBag("BAG-88412");
+        }
+        return {
+          toolName: "create_lost_report",
+          args: { item_description: itemLabel, airport, report_id: newId },
+          reply: `تم فتح بلاغ مفقودات جديد لـ (${itemLabel}) في ${airportNames[airport]} برقم المتابعة ${newId}. يمكنك متابعته في أي وقت من تبويب سجل البلاغات.`
+        };
+      }
+
+      // 4. Match or Search Lost & Found
+      const isMatch = q.includes("مطابقة") || q.includes("تطابق") || q.includes("match");
+      const matchingItem = registryItems.find(r => r.type === "found" && r.airport === airport);
+      return {
+        toolName: isMatch ? "match_lost_found" : "search_lost_found",
+        args: { item: itemLabel, airport },
+        reply: matchingItem
+          ? `تم البحث في ${airportNames[airport]}: توجد مطابقة محتملة (${matchingItem.item}) برقم ${matchingItem.id} في ${matchingItem.location}.`
+          : `تم البحث في ${airportNames[airport]} عن (${itemLabel})، ولا توجد مطابقة فورية حالياً.`
+      };
+    }
+
+    // =========================================================
+    // 5. UI RENDERING & TELEMETRY UPDATES
+    // =========================================================
+    function updateClock() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      document.getElementById("phone-clock").textContent = `${hh}:${mm}`;
+    }
+
+    function renderQuickChips() {
+      const container = document.getElementById("quick-chips");
+      container.innerHTML = quickChipsData.map((chip, idx) => `
+        <button
+          type="button"
+          onclick="triggerQuickChip(${idx})"
+          class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold whitespace-nowrap border transition flex items-center gap-1.5 ${
+            chip.outOfScope
+              ? "bg-[#FFF1F2] text-[#E11D48] border-[#FECDD3] hover:bg-[#FFE4E6]"
+              : "bg-[#F0F9FF] text-[#222326] border-[#BAE6FD] hover:bg-[#DCEAF4]"
+          }"
+        >
+          <span class="px-1.5 py-0.2 rounded-md text-[9px] font-bold ${
+            chip.outOfScope
+              ? "bg-[#FFE4E6] text-[#E11D48]"
+              : "bg-white text-[#0284C7] border border-[#BAE6FD]"
+          }">${chip.badge}</span>
+          <span>${chip.label}</span>
+        </button>
+      `).join("");
+    }
+
+    function renderRegistry() {
+      document.getElementById("registry-count-badge").textContent = registryItems.length;
+      const list = document.getElementById("registry-list");
+      list.innerHTML = registryItems.map(entry => {
+        const isFound = entry.type === "found";
+        return `
+          <div class="bg-white rounded-2xl border border-[#E2E4E8] p-3 shadow-2xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-xs font-bold text-[#222326]">${entry.id}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                isFound
+                  ? "bg-[#DCEAF4] text-[#0284C7]"
+                  : "bg-[#F8F8F6] text-[#475569] border border-[#E2E4E8]"
+              }">
+                ${isFound ? "موجودات" : "بلاغ مفقود"}
+              </span>
+            </div>
+            <div class="text-xs font-bold text-[#222326] mt-1.5">${entry.item}</div>
+            <div class="text-[11px] text-[#64748B] mt-0.5">${entry.location} • ${entry.airport}</div>
+            <div class="mt-2 pt-2 border-t border-[#F1F5F9] text-[11px] font-semibold text-[#0284C7]">
+              ${entry.status}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderToolPayload() {
+      const viewer = document.getElementById("tool-json-viewer");
+      if (state.lastToolName === "none") {
+        viewer.textContent = JSON.stringify({ status: "no_tool_invoked", reason: "waiting_or_blocked" }, null, 2);
+        return;
+      }
+
+      const argsStr = JSON.stringify(state.lastToolArgs);
+      let payload = {};
+      if (state.payloadFormat === "chat") {
+        payload = {
+          choices: [{
+            finish_reason: "tool_calls",
+            message: {
+              tool_calls: [{
+                function: { name: state.lastToolName, arguments: argsStr }
+              }]
+            }
+          }]
+        };
+      } else if (state.payloadFormat === "responses") {
+        payload = {
+          status: "completed",
+          output: [{
+            type: "function_call",
+            name: state.lastToolName,
+            arguments: argsStr
+          }]
+        };
+      } else {
+        payload = {
+          stop_reason: "tool_use",
+          content: [{
+            type: "tool_use",
+            name: state.lastToolName,
+            input: state.lastToolArgs
+          }]
+        };
+      }
+      viewer.textContent = JSON.stringify(payload, null, 2);
+    }
+
+    function setStageState(stageNum, status) {
+      const el = document.getElementById(`stage-${stageNum}`);
+      el.classList.remove("is-running", "is-done", "is-blocked");
+      if (status === "running") el.classList.add("is-running");
+      if (status === "done") el.classList.add("is-done");
+      if (status === "blocked") el.classList.add("is-blocked");
+    }
+
+    function setDynamicIsland(active, label) {
+      const island = document.getElementById("dynamic-island");
+      const text = document.getElementById("island-label");
+      if (active) {
+        island.classList.add("active");
+        text.textContent = label;
+      } else {
+        island.classList.remove("active");
+        text.textContent = "LQYA Air";
+      }
+    }
+
+    function appendUserBubble(text) {
+      const chatBox = document.getElementById("chat-messages");
+      const wrapper = document.createElement("div");
+      wrapper.className = "flex justify-end";
+      wrapper.innerHTML = `
+        <div class="bg-[#0284C7] text-white rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-xs leading-relaxed shadow-2xs max-w-[82%]">
+          ${escapeHtml(text)}
+        </div>
+      `;
+      chatBox.appendChild(wrapper);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function createAssistantBubble(isBlocked = false) {
+      const chatBox = document.getElementById("chat-messages");
+      const wrapper = document.createElement("div");
+      wrapper.className = "flex items-start gap-2";
+      const bubbleStyle = isBlocked
+        ? "bg-[#FFF1F2] border-[#FECDD3] text-[#9F1239]"
+        : "bg-white border-[#E2E4E8] text-[#222326]";
+      wrapper.innerHTML = `
+        <div class="w-7 h-7 rounded-xl ${isBlocked ? "bg-[#FFE4E6] text-[#E11D48]" : "bg-[#DCEAF4] text-[#0284C7]"} flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
+          لُقيا
+        </div>
+        <div class="border rounded-2xl rounded-tr-sm px-3.5 py-2.5 text-xs leading-relaxed shadow-2xs max-w-[86%] ${bubbleStyle}">
+          <span class="stream-target">جاري التحقق...</span>
+        </div>
+      `;
+      chatBox.appendChild(wrapper);
+      chatBox.scrollTop = chatBox.scrollHeight;
+      return wrapper.querySelector(".stream-target");
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    // =========================================================
+    // 6. MAIN EXECUTION PIPELINE (PHONE <-> ENGINE SYNC)
+    // =========================================================
+    async function handleTravelerQuery(text) {
+      const trimmed = text.trim();
+      if (!trimmed || state.isBusy) return;
+      state.isBusy = true;
+
+      switchPhoneTab("chat");
+      appendUserBubble(trimmed);
+
+      const bridge = document.getElementById("bridge-beam");
+      bridge.classList.add("streaming");
+      setAirportMotionTurbo(true);
+      document.getElementById("global-engine-status").textContent = "يعالج طلب المسافر الآن...";
+      document.getElementById("telemetry-last-action").textContent = `آخر طلب: "${trimmed.slice(0, 32)}${trimmed.length > 32 ? "..." : ""}"`;
+      setDynamicIsland(true, "جاري الفحص...");
+
+      [1, 2, 3, 4, 5].forEach(n => setStageState(n, ""));
+
+      // Calculate real language & token stats immediately
+      const langStats = analyzeLanguageAndTokens(trimmed);
+
+      // --- STAGE 1: SCOPE GUARD ---
+      setStageState(1, "running");
+      const inDomain = isAirportLostFoundQuery(trimmed);
+      const isAllowed = state.scopeVersion === "V2" || inDomain;
+
+      await sleep(240);
+
+      const scopeBadge = document.getElementById("scope-result-badge");
+      const scopeReason = document.getElementById("scope-reason-text");
+
+      if (!isAllowed) {
+        setStageState(1, "blocked");
+        scopeBadge.className = "px-2.5 py-0.5 rounded-lg font-bold bg-[#FFE4E6] text-[#E11D48]";
+        scopeBadge.textContent = "مرفوض بلطف — خارج النطاق (V1)";
+        scopeReason.textContent = "تم صدّ الطلب بلطف بواسطة حارس النطاق دون استدعاء أدوات خارجية";
+
+        // Update Stage 2 dynamically even for blocked queries
+        const blockedStats = {
+          ...langStats,
+          inputTokens: 30 + langStats.messageTokens,
+          outputTokens: 26,
+          totalTokens: 56 + langStats.messageTokens,
+          costFormatted: `$${(((30 + langStats.messageTokens) * 0.10 + 26 * 0.40) / 1_000_000).toFixed(6)}`
+        };
+        updateLanguageTelemetryUI(blockedStats);
+
+        state.lastToolName = "none";
+        state.lastToolArgs = {};
+        document.getElementById("extracted-tool-name").textContent = "blocked_by_scope_guard";
+        document.getElementById("extracted-tool-status").textContent = "لم يتم استدعاء أي أداة";
+        renderToolPayload();
+        setStageState(3, "blocked");
+
+        setDynamicIsland(true, "خارج النطاق");
+        const targetSpan = createAssistantBubble(true);
+        await streamWordsToBubble(
+          targetSpan,
+          "أهلاً بك في لُقيا! يسعدني خدمتك، لكن اختصاصي يقتصر فقط على المفقودات والموجودات داخل المطارات. كيف أقدر أساعدك بخصوص أغراضك في المطار؟"
+        );
+
+        bridge.classList.remove("streaming");
+        setAirportMotionTurbo(false);
+        setDynamicIsland(false);
+        document.getElementById("global-engine-status").textContent = "جاهز للاستقبال";
+        state.isBusy = false;
+        return;
+      }
+
+      // Passed Scope Guard
+      setStageState(1, "done");
+      scopeBadge.className = "px-2.5 py-0.5 rounded-lg font-bold bg-[#DCEAF4] text-[#0284C7]";
+      scopeBadge.textContent = inDomain ? "مقبول — ضمن نطاق المطار" : "مقبول — وضع V2 المفتوح";
+      scopeReason.textContent = inDomain
+        ? "الطلب مرتبط بخدمات المفقودات والموجودات في المطارات"
+        : "تم السماح بالطلب العام لتفعيل وضع V2 التجريبي";
+
+      // --- STAGE 2: DYNAMIC LANGUAGE, TOKENS & COST ---
+      setStageState(2, "running");
+      updateLanguageTelemetryUI(langStats);
+      await sleep(220);
+      setStageState(2, "done");
+
+      // --- STAGE 3: TOOL EXTRACTION ---
+      setStageState(3, "running");
+      let responseObj;
+      if (!inDomain && state.scopeVersion === "V2") {
+        responseObj = {
+          toolName: "general_open_chat",
+          args: { mode: "V2_unrestricted" },
+          reply: "مرحباً! في وضع V2 المفتوح يمكنني الإجابة على الأسئلة العامة، لكن في التشغيل الرسمي للمطار نعتمد V1 للتركيز على المفقودات والموجودات فقط."
+        };
+      } else {
+        responseObj = processDomainIntent(trimmed);
+      }
+
+      state.lastToolName = responseObj.toolName;
+      state.lastToolArgs = responseObj.args;
+      document.getElementById("extracted-tool-name").textContent = responseObj.toolName;
+      document.getElementById("extracted-tool-status").textContent = "تم استخراج المعاملات بنجاح";
+      renderToolPayload();
+      await sleep(200);
+      setStageState(3, "done");
+
+      // --- STAGE 5: ENDPOINT CHECK ---
+      setStageState(5, "running");
+      document.getElementById("fb-step-1-sub").textContent = "200 OK";
+      document.getElementById("fb-step-4-sub").textContent = "Standby";
+      await sleep(150);
+      setStageState(5, "done");
+
+      // --- STAGE 4: STREAMING REPLY ---
+      setStageState(4, "running");
+      setDynamicIsland(true, "يبث الرد...");
+      const targetSpan = createAssistantBubble(false);
+      await streamWordsToBubble(targetSpan, responseObj.reply);
+      setStageState(4, "done");
+
+      bridge.classList.remove("streaming");
+      setAirportMotionTurbo(false);
+      setDynamicIsland(false);
+      document.getElementById("global-engine-status").textContent = "جاهز للاستقبال";
+      state.isBusy = false;
+    }
+
+    async function streamWordsToBubble(targetSpan, fullText) {
+      const words = fullText.split(" ");
+      const progressBar = document.getElementById("stream-progress-bar");
+      const statusBadge = document.getElementById("stream-status-badge");
+      const chatBox = document.getElementById("chat-messages");
+
+      // First token delay (0.85s)
+      progressBar.style.width = `${(state.firstDelay / state.timeoutLimit) * 100}%`;
+      statusBadge.textContent = `${state.firstDelay.toFixed(2)}s / ${state.timeoutLimit.toFixed(2)}s`;
+      await sleep(state.firstDelay * 1000);
+
+      // Ensure full response always completes smoothly inside 4.5s timeout
+      const maxStreamingWindow = state.timeoutLimit - state.firstDelay - 0.35;
+      const effectiveWordDelay = words.length > 1
+        ? Math.min(state.wordDelay, maxStreamingWindow / (words.length - 1))
+        : 0;
+
+      let elapsed = state.firstDelay;
+      let built = [];
+
+      for (let i = 0; i < words.length; i++) {
+        if (i > 0) {
+          await sleep(effectiveWordDelay * 1000);
+          elapsed += effectiveWordDelay;
+        }
+        built.push(words[i]);
+        targetSpan.textContent = built.join(" ");
+        chatBox.scrollTop = chatBox.scrollHeight;
+
+        const pct = Math.min(100, (elapsed / state.timeoutLimit) * 100);
+        progressBar.style.width = `${pct}%`;
+        statusBadge.textContent = `${elapsed.toFixed(2)}s / ${state.timeoutLimit.toFixed(2)}s`;
+      }
+    }
+
+    // =========================================================
+    // 7. SIMULATE 503 RETRY, EXPONENTIAL BACKOFF & FALLBACK
+    // =========================================================
+    async function simulate503Fallback() {
+      if (state.isBusy) return;
+      state.isBusy = true;
+
+      setStageState(5, "running");
+      setAirportMotionTurbo(true);
+      setDynamicIsland(true, "استعادة الخدمة...");
+      document.getElementById("global-engine-status").textContent = "محاكاة عطل 503 والتراجع الأسي...";
+
+      const s1 = document.getElementById("fb-step-1");
+      const s2 = document.getElementById("fb-step-2");
+      const s3 = document.getElementById("fb-step-3");
+      const s4 = document.getElementById("fb-step-4");
+
+      [s1, s2, s3, s4].forEach(el => {
+        el.classList.remove("border-[#F43F5E]", "bg-[#FFF1F2]", "border-[#0284C7]", "bg-[#DCEAF4]");
+      });
+
+      s1.classList.add("border-[#F43F5E]", "bg-[#FFF1F2]");
+      document.getElementById("fb-step-1-sub").textContent = "503 Error";
+      await sleep(500);
+
+      s2.classList.add("border-[#F43F5E]", "bg-[#FFF1F2]");
+      document.getElementById("fb-step-2-sub").textContent = "503 → 1.0s";
+      await sleep(600);
+
+      s3.classList.add("border-[#F43F5E]", "bg-[#FFF1F2]");
+      document.getElementById("fb-step-3-sub").textContent = "503 → 2.0s";
+      await sleep(600);
+
+      s4.classList.add("border-[#0284C7]", "bg-[#DCEAF4]");
+      document.getElementById("fb-step-4-sub").textContent = "200 OK Active";
+      document.getElementById("active-model-name").textContent = "Fallback Model (200 OK)";
+      setStageState(5, "done");
+
+      switchPhoneTab("chat");
+      const targetSpan = createAssistantBubble(false);
+      await streamWordsToBubble(targetSpan, "تم تفعيل النموذج البديل تلقائياً بعد تعذر المزود الأساسي (503) لضمان استمرارية خدمة المسافرين دون انقطاع.");
+
+      setAirportMotionTurbo(false);
+      setDynamicIsland(false);
+      document.getElementById("global-engine-status").textContent = "الخدمة مستمرة عبر النموذج البديل";
+      state.isBusy = false;
+    }
+
+    function sleep(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    // =========================================================
+    // 8. OPTICAL BOARDING PASS / TICKET SCANNER (RIYADH AIR)
+    // =========================================================
+    async function runOpticalTicketScan(fileName = "RiyadhAir_RX1024.png", previewUrl = null) {
+      if (state.isBusy) return;
+      state.isBusy = true;
+
+      switchPhoneTab("chat");
+      const chatBox = document.getElementById("chat-messages");
+      const bridge = document.getElementById("bridge-beam");
+      bridge.classList.add("streaming");
+      setAirportMotionTurbo(true);
+
+      setDynamicIsland(true, "مسح التذكرة...");
+      document.getElementById("global-engine-status").textContent = "مسح بطاقة صعود طيران الرياض...";
+      document.getElementById("telemetry-last-action").textContent = `مسح ضوئي: ${fileName}`;
+
+      [1, 2, 3, 4, 5].forEach(n => setStageState(n, ""));
+
+      const scanCardId = `scan-card-${Date.now()}`;
+      const wrapper = document.createElement("div");
+      wrapper.className = "flex justify-end";
+      wrapper.innerHTML = `
+        <div id="${scanCardId}" class="w-[88%] bg-white border border-[#BAE6FD] rounded-2xl p-3 shadow-2xs relative overflow-hidden">
+          <div class="scan-laser" id="${scanCardId}-laser"></div>
+          <div class="flex items-center justify-between text-[10px] font-bold text-[#0284C7] mb-1.5">
+            <span>مسح بطاقة الصعود (Optical Scan)</span>
+            <span id="${scanCardId}-badge" class="px-2 py-0.5 rounded-full bg-[#DCEAF4] text-[#0284C7]">قيد القراءة</span>
+          </div>
+          ${previewUrl ? `<img src="${previewUrl}" alt="بطاقة صعود طيران الرياض" class="w-full h-20 object-cover rounded-xl border border-[#E2E4E8] mb-2" />` : ""}
+          <div class="bg-[#F8F8F6] rounded-xl p-2.5 border border-[#E2E4E8] text-[11px] space-y-1">
+            <div class="flex justify-between">
+              <span class="text-[#64748B]">الناقلة والرحلة:</span>
+              <span class="font-bold text-[#222326]">طيران الرياض • <span class="font-mono">RX 1024</span></span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-[#64748B]">المسافرة:</span>
+              <span class="font-bold text-[#222326]">نورة عايض الشهراني</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-[#64748B]">المسار والبوابة:</span>
+              <span class="font-mono font-bold text-[#222326]">RUH → JED • Gate B12 (14A)</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-[#64748B]">وسم الأمتعة:</span>
+              <span class="font-mono font-bold text-[#0284C7]">BAG-88412</span>
+            </div>
+            <div class="pt-1 text-[9px] text-[#94A3B8] truncate font-mono">${escapeHtml(fileName)}</div>
+          </div>
+        </div>
+      `;
+      chatBox.appendChild(wrapper);
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      // Stage 1 & 2
+      setStageState(1, "running");
+      await sleep(320);
+      setStageState(1, "done");
+      document.getElementById("scope-result-badge").className = "px-2.5 py-0.5 rounded-lg font-bold bg-[#DCEAF4] text-[#0284C7]";
+      document.getElementById("scope-result-badge").textContent = "مقبول — تذكرة طيران الرياض معتمدة";
+      document.getElementById("scope-reason-text").textContent = "تم التحقق من بيانات بطاقة الصعود وربطها بخدمة الأمتعة";
+
+      setStageState(2, "running");
+      document.getElementById("detected-lang-badge").textContent = "المصدر: مسح بصري (OCR)";
+      document.getElementById("token-rate-badge").textContent = "OCR Structured";
+      document.getElementById("metric-msg-tokens").textContent = "29";
+      document.getElementById("metric-in-tokens").textContent = "134";
+      document.getElementById("metric-out-tokens").textContent = "68";
+      document.getElementById("metric-total-tokens").textContent = "202";
+      document.getElementById("metric-cost").textContent = "$0.000041";
+      await sleep(420);
+      setStageState(2, "done");
+
+      // Stop Laser
+      const laserEl = document.getElementById(`${scanCardId}-laser`);
+      if (laserEl) laserEl.remove();
+      const badgeEl = document.getElementById(`${scanCardId}-badge`);
+      if (badgeEl) {
+        badgeEl.className = "px-2 py-0.5 rounded-full bg-[#DCEAF4] text-[#0284C7]";
+        badgeEl.textContent = "مكتمل";
+      }
+
+      // Stage 3: OCR + Tool Extraction + Conveyor Belt Lock-On
+      setStageState(3, "running");
+      const newReportId = `LQ-${nextLostNum++}`;
+      const ocrPill = document.getElementById("ocr-telemetry-pill");
+      ocrPill.classList.remove("hidden");
+      document.getElementById("ocr-extracted-summary").textContent = `RX 1024 • B12 • BAG-88412`;
+
+      state.lastToolName = "create_lost_report";
+      state.lastToolArgs = {
+        source: "optical_ticket_scan",
+        airline: "Riyadh Air | طيران الرياض",
+        passenger: "Noura Ayed Al-Shahrani | نورة عايض الشهراني",
+        flight_number: "RX 1024",
+        origin: "RUH",
+        destination: "JED",
+        gate: "B12",
+        seat: "14A",
+        baggage_tag: "BAG-88412",
+        report_id: newReportId
+      };
+      document.getElementById("extracted-tool-name").textContent = "create_lost_report (OCR Auto-Fill)";
+      document.getElementById("extracted-tool-status").textContent = "تمت تعبئة معاملات تذكرة طيران الرياض تلقائياً";
+      renderToolPayload();
+
+      highlightBeltBag("BAG-88412");
+
+      registryItems.unshift({
+        id: newReportId,
+        type: "lost",
+        item: "حقيبة مسجلة — وسم BAG-88412 (طيران الرياض RX 1024)",
+        airport: "RUH",
+        location: "بوابة B12 — مسار RUH → JED",
+        status: "بلاغ سريع عبر مسح تذكرة طيران الرياض"
+      });
+      renderRegistry();
+      await sleep(280);
+      setStageState(3, "done");
+
+      // Stage 5 & 4 Streaming
+      setStageState(5, "done");
+      setStageState(4, "running");
+      setDynamicIsland(true, "تم ربط الحقيبة");
+
+      const targetSpan = createAssistantBubble(false);
+      await streamWordsToBubble(
+        targetSpan,
+        `تم مسح بطاقة صعود طيران الرياض بنجاح! استخرجتُ بيانات المسافرة نورة عايض الشهراني على الرحلة RX 1024 (من الرياض RUH إلى جدة JED، بوابة B12، مقعد 14A) وربطتُ وسم الأمتعة BAG-88412 ببلاغ سريع رقم ${newReportId} لتتبع الحقيبة فوراً.`
+      );
+      setStageState(4, "done");
+
+      bridge.classList.remove("streaming");
+      setAirportMotionTurbo(false);
+      setDynamicIsland(false);
+      document.getElementById("global-engine-status").textContent = "جاهز للاستقبال";
+      state.isBusy = false;
+    }
+
+    // =========================================================
+    // 9. INTERACTIVE CONVEYOR BELT & FLIGHT MOTION HELPERS
+    // =========================================================
+    function setAirportMotionTurbo(active) {
+      const plane = document.getElementById("animated-plane");
+      const arc = document.getElementById("flight-arc-path");
+      const surface = document.getElementById("conveyor-surface");
+      const bags = document.querySelectorAll(".baggage-tag-node");
+
+      if (plane) plane.classList.toggle("turbo", active);
+      if (arc) arc.classList.toggle("turbo", active);
+      if (surface) surface.classList.toggle("turbo", active);
+      bags.forEach(b => b.classList.toggle("turbo", active));
+    }
+
+    function highlightBeltBag(bagTag) {
+      document.querySelectorAll(".baggage-tag-node").forEach(el => {
+        el.classList.remove("matched-bag", "border-[#0284C7]", "bg-[#F0F9FF]");
+      });
+      const bagNode = document.getElementById(`bag-node-${bagTag}`);
+      const toast = document.getElementById("belt-match-toast");
+      const toastTag = document.getElementById("belt-match-tag");
+      const archHeader = document.getElementById("scanner-arch-header");
+
+      if (bagNode) {
+        bagNode.classList.add("matched-bag", "border-[#0284C7]", "bg-[#F0F9FF]");
+      }
+      if (toast && toastTag) {
+        toastTag.textContent = bagTag;
+        toast.classList.remove("hidden");
+      }
+      if (archHeader) {
+        archHeader.style.backgroundColor = "#0284C7";
+        archHeader.textContent = `تم التقاط ${bagTag}`;
+      }
+
+      setTimeout(() => {
+        if (bagNode) bagNode.classList.remove("matched-bag", "border-[#0284C7]", "bg-[#F0F9FF]");
+        if (toast) toast.classList.add("hidden");
+        if (archHeader) {
+          archHeader.style.backgroundColor = "#222326";
+          archHeader.textContent = "نقطة المسح الضوئي للأمتعة";
+        }
+      }, 5500);
+    }
+
+    function inspectBeltBag(bagTag, description) {
+      highlightBeltBag(bagTag);
+      const query = `أريد الاستعلام عن الحقيبة ذات الوسم ${bagTag} (${description}) الظاهرة على سير الأمتعة`;
+      handleTravelerQuery(query);
+    }
+
+    // =========================================================
+    // 10. EVENT LISTENERS & INITIALIZATION
+    // =========================================================
+    function switchPhoneTab(tab) {
+      const isChat = tab === "chat";
+      document.getElementById("phone-view-chat").classList.toggle("hidden", !isChat);
+      document.getElementById("phone-view-registry").classList.toggle("hidden", isChat);
+
+      document.getElementById("phone-tab-chat").className = isChat
+        ? "py-1.5 rounded-lg text-xs font-bold bg-white text-[#222326] shadow-2xs transition"
+        : "py-1.5 rounded-lg text-xs font-semibold text-[#64748B] hover:text-[#222326] transition";
+
+      document.getElementById("phone-tab-registry").className = !isChat
+        ? "py-1.5 rounded-lg text-xs font-bold bg-white text-[#222326] shadow-2xs transition flex items-center justify-center gap-1.5"
+        : "py-1.5 rounded-lg text-xs font-semibold text-[#64748B] hover:text-[#222326] transition flex items-center justify-center gap-1.5";
+    }
+
+    function triggerQuickChip(idx) {
+      const chip = quickChipsData[idx];
+      if (!chip) return;
+      if (chip.isTicketScan) {
+        runOpticalTicketScan("بطاقة صعود طيران الرياض — RX 1024");
+        return;
+      }
+      document.getElementById("chat-input").value = chip.query;
+      handleTravelerQuery(chip.query);
+      document.getElementById("chat-input").value = "";
+    }
+
+    document.getElementById("btn-scan-ticket").addEventListener("click", () => {
+      document.getElementById("ticket-file-input").click();
+    });
+
+    document.getElementById("ticket-file-input").addEventListener("change", e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const isImage = file.type.startsWith("image/");
+      const previewUrl = isImage ? URL.createObjectURL(file) : null;
+      runOpticalTicketScan(file.name, previewUrl);
+      e.target.value = "";
+    });
+
+    document.getElementById("chat-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const input = document.getElementById("chat-input");
+      const val = input.value;
+      input.value = "";
+      handleTravelerQuery(val);
+    });
+
+    document.getElementById("phone-tab-chat").addEventListener("click", () => switchPhoneTab("chat"));
+    document.getElementById("phone-tab-registry").addEventListener("click", () => switchPhoneTab("registry"));
+
+    document.getElementById("btn-clear-chat").addEventListener("click", () => {
+      const chatBox = document.getElementById("chat-messages");
+      chatBox.innerHTML = `
+        <div class="flex items-start gap-2">
+          <div class="w-7 h-7 rounded-xl bg-[#DCEAF4] text-[#0284C7] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
+            لُقيا
+          </div>
+          <div class="bg-white border border-[#E2E4E8] rounded-2xl rounded-tr-sm px-3.5 py-2.5 text-xs text-[#222326] leading-relaxed shadow-2xs max-w-[86%]">
+            تم مسح المحادثة. كيف أساعدك في المفقودات أو الموجودات اليوم؟
+          </div>
+        </div>
+      `;
+    });
+
+    document.getElementById("toggle-v1").addEventListener("click", () => {
+      state.scopeVersion = "V1";
+      document.getElementById("toggle-v1").className = "px-3 py-1 rounded-lg text-xs font-bold bg-[#0284C7] text-white transition";
+      document.getElementById("toggle-v2").className = "px-3 py-1 rounded-lg text-xs font-semibold text-[#64748B] hover:text-[#222326] transition";
+      document.getElementById("scope-reason-text").textContent = "يقبل فقط استفسارات المفقودات والموجودات داخل المطارات";
+    });
+
+    document.getElementById("toggle-v2").addEventListener("click", () => {
+      state.scopeVersion = "V2";
+      document.getElementById("toggle-v2").className = "px-3 py-1 rounded-lg text-xs font-bold bg-[#0284C7] text-white transition";
+      document.getElementById("toggle-v1").className = "px-3 py-1 rounded-lg text-xs font-semibold text-[#64748B] hover:text-[#222326] transition";
+      document.getElementById("scope-reason-text").textContent = "وضع تجريبي مفتوح يسمح بالأسئلة العامة للمقارنة";
+    });
+
+    document.querySelectorAll(".fmt-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.payloadFormat = btn.dataset.format;
+        document.querySelectorAll(".fmt-btn").forEach(b => {
+          b.className = b.dataset.format === state.payloadFormat
+            ? "fmt-btn px-2.5 py-1 rounded-lg font-bold bg-[#222326] text-white transition"
+            : "fmt-btn px-2.5 py-1 rounded-lg font-semibold text-[#64748B] hover:text-[#222326] transition";
+        });
+        renderToolPayload();
+      });
+    });
+
+    document.getElementById("btn-ep-hosted").addEventListener("click", () => {
+      state.endpointMode = "Hosted";
+      document.getElementById("btn-ep-hosted").className = "px-2.5 py-1 rounded-lg font-bold bg-[#0284C7] text-white transition";
+      document.getElementById("btn-ep-local").className = "px-2.5 py-1 rounded-lg font-semibold text-[#64748B] hover:text-[#222326] transition";
+      document.getElementById("endpoint-info-strip").innerHTML = `
+        <span>URL: <strong>https://openrouter.ai/api/v1</strong></span>
+        <span>API Key: <strong>Required</strong></span>
+        <span>Active Model: <strong id="active-model-name" class="text-[#0284C7]">Primary Model</strong></span>
+      `;
+    });
+
+    document.getElementById("btn-ep-local").addEventListener("click", () => {
+      state.endpointMode = "Local";
+      document.getElementById("btn-ep-local").className = "px-2.5 py-1 rounded-lg font-bold bg-[#0284C7] text-white transition";
+      document.getElementById("btn-ep-hosted").className = "px-2.5 py-1 rounded-lg font-semibold text-[#64748B] hover:text-[#222326] transition";
+      document.getElementById("endpoint-info-strip").innerHTML = `
+        <span>URL: <strong>http://127.0.0.1:8765/v1</strong></span>
+        <span>API Key: <strong>Not Required</strong></span>
+        <span>Active Model: <strong id="active-model-name" class="text-[#0284C7]">Local Airport Model</strong></span>
+      `;
+    });
+
+    document.getElementById("btn-sim-503").addEventListener("click", simulate503Fallback);
+
+    window.addEventListener("DOMContentLoaded", () => {
+      updateClock();
+      setInterval(updateClock, 30000);
+      renderQuickChips();
+      renderRegistry();
+    });
+  </script>
+</body>
+</html>
